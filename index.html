@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ToolNest — free, fast online tools for everyday tasks. Compress images, generate QR codes, count words, format JSON and more.">
+  <meta name="theme-color" content="#0b0a12">
+  <title>ToolNest — Free Online Tools</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" id="homeLink" aria-label="ToolNest home"><span class="brand-mark">T</span><span>tool<span class="brand-accent">nest</span><small>TOOLS THAT JUST WORK</small></span></a>
+    <div class="top-actions">
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle light and dark mode" title="Toggle theme">☼</button>
+      <a class="github-link" href="https://github.com/" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" id="hero">
+      <div class="eyebrow"><span class="pulse"></span> YOUR EVERYDAY DIGITAL TOOLKIT</div>
+      <h1>Small tasks.<br><span>Sorted.</span></h1>
+      <p class="hero-copy">A collection of free, fast and simple tools. No account. No fuss. Just get things done.</p>
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input id="searchInput" type="search" placeholder="Search tools… try “image” or “text”" autocomplete="off">
+        <kbd>/</kbd>
+      </div>
+      <div class="hero-meta"><span>✦ 8 free tools</span><span>•</span><span>Works in your browser</span><span>•</span><span>No sign-up</span></div>
+    </section>
+
+    <section class="recent-section hidden" id="recentSection">
+      <div class="section-heading"><div><div class="eyebrow">PICK UP WHERE YOU LEFT OFF</div><h2>Recently used</h2></div><button class="text-btn" id="clearRecent">Clear history</button></div>
+      <div class="tool-grid recent-grid" id="recentGrid"></div>
+    </section>
+
+    <section id="toolsSection">
+      <div class="section-heading"><div><div class="eyebrow">THE TOOLKIT</div><h2>Explore tools</h2></div><span class="count-pill" id="toolCount">08 TOOLS</span></div>
+      <div class="category-row" id="categoryRow">
+        <button class="chip active" data-category="All">All tools</button>
+        <button class="chip" data-category="Images">Images</button>
+        <button class="chip" data-category="Text">Text</button>
+        <button class="chip" data-category="Developer">Developer</button>
+        <button class="chip" data-category="Calculators">Calculators</button>
+      </div>
+      <div class="tool-grid" id="toolGrid"></div>
+      <div class="empty-state hidden" id="emptyState">No tools found. Try another search.</div>
+    </section>
+
+    <section class="trust-strip">
+      <div class="trust-icon">⌁</div><div><strong>Your files stay yours.</strong><p>Image processing and text tools run locally in your browser. Your content is not uploaded to ToolNest.</p></div>
+    </section>
+  </main>
+
+  <section class="tool-view hidden" id="toolView">
+    <div class="tool-view-inner">
+      <button class="back-btn" id="backBtn">← All tools</button>
+      <div class="tool-view-heading"><div class="tool-icon large" id="viewIcon"></div><div><div class="eyebrow" id="viewCategory"></div><h1 id="viewTitle"></h1><p id="viewDescription"></p></div></div>
+      <div class="tool-panel" id="toolPanel"></div>
+    </div>
+  </section>
+
+  <footer><a class="brand footer-brand" href="#" id="footerHome"><span class="brand-mark">T</span><span>tool<span class="brand-accent">nest</span></span></a><span>Made for the little things. © <span id="year"></span> ToolNest</span><a href="mailto:hello@toolnest.example">Contact</a></footer>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>
